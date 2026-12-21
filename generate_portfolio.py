@@ -21,9 +21,9 @@ PROFILE = {
         "Je suis Aboubacary Diatta, étudiant en Master 1 Observation de la Terre et Géomatique (OTG) à l'Université de Strasbourg, après une Licence de Géographie, Aménagement et Environnement à l'Université Jean Jaurès de Toulouse.",
         "Mon parcours m'a permis de développer des compétences en cartographie, télédétection, analyse spatiale, géostatistiques, ainsi qu'en synthétisation et problématisation de données géographiques. Je souhaite aujourd'hui mettre ces savoir-faire au service de projets territoriaux et environnementaux à fort impact."
     ],
-    "github_url": "https://github.com/votre-utilisateur",
-    "linkedin_url": "https://www.linkedin.com/in/votre-profil",
-    "email": "votre.email@exemple.com",
+    "github_url": "https://github.com/aboubacarydiatta",
+    "linkedin_url": "https://www.linkedin.com/in/aboubacary-diatta-34819824b",
+    "email": "aboubacarydiatta@gmail.com",
 }
 
 SECTIONS = [
