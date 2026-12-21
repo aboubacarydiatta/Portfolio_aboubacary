@@ -34,7 +34,7 @@ SECTIONS = [
         "projects": [
             {
                 "title": "Spatialisation des températures moyennes estivales en 2050 par régression linéaire et analyse des résidus (Aveyron)",
-                "map_name": ["spat_aveyron","Clusters_map"],
+                "images": ["spat_aveyron","Clusters_map"],
                 "tags": ["SAGA GIS", "QGIS", "Régression linéaire", "LISA", "TRACC-2023"],
                 "contexte": "À partir des projections TRACC-2023 (ALADIN-CLIMAT, +2,7 °C sur 2046-2065), ce projet modélise les températures estivales 2050 dans l'Aveyron et vérifie l'indépendance spatiale des résidus du modèle.",
                 "methodologie": "Croisement des données Météo-France/DRIAS, BD Admin Express 2025 et BD ALTI IGN (250 m) via une régression linéaire multiple (altitude, latitude) sous SAGA GIS et QGIS, suivie d'une analyse d'autocorrélation spatiale (indice de Moran et LISA).",
@@ -89,7 +89,7 @@ SECTIONS = [
         "projects": [
             {
                 "title": "Contraintes d'aménagement liées à la forêt des Landes (SIG - Semestre 5)",
-                "map_name": ["evo_arti","ineg_access"],
+                "images": ["evo_arti","ineg_access"],
                 "tags": ["SIG", "BD CARTO", "INSEE", "Aménagement"],
                 "contexte": "Analyse de l'influence du massif forestier sur l'organisation du territoire, la densité de population et l'accès aux services de proximité.",
                 "methodologie": "Croisement des données BD CARTO (IGN, 2025) et INSEE sous SIG : occupation du sol, zones tampons d'artificialisation (7 km autour des pôles urbains, 3 km autour des axes routiers) et part de la population à plus de 20 min des soins.",
@@ -97,7 +97,7 @@ SECTIONS = [
             },
             {
                 "title": "Les inondations en Afrique de l'Ouest : région de Matam",
-                "map_name": ["occup_matam_avant_apres_crues", "avant_apres_crues"],
+                "images": ["occup_matam_avant_apres_crues", "avant_apres_crues"],
                 "tags": ["Sentinel-2A", "NDWI", "Classification", "Risque inondation"],
                 "contexte": "Analyse des inondations d'octobre 2024 liées aux crues du fleuve Sénégal (entre Waoundé et Moudérie) pour quantifier l'extension des eaux et la vulnérabilité du territoire.",
                 "methodologie": "Traitement d'images Sentinel-2A avant (01/09/2024) et après (22/10/2024) la crue, calcul de l'indice d'eau NDWI, création de masques d'eau et classification supervisée.",
@@ -105,7 +105,7 @@ SECTIONS = [
             },
             {
                 "title": "Extension urbaine sous influence métropolitaine : Colomiers (Photo-interprétation)",
-                "map_name": ["colomiers_urb_avant", "colomiers_urb_apres"],
+                "images": ["colomiers_urb_avant", "colomiers_urb_apres"],
                 "tags": ["Photo-interprétation", "QGIS", "GIMP", "Inkscape"],
                 "contexte": "Étude diachronique (1960-2013) de l'étalement urbain de Colomiers lié à la métropolisation toulousaine.",
                 "methodologie": "Prétraitement de photos aériennes IGN sous GIMP, géoréférencement sous QGIS (Lambert 93) et création de croquis de synthèse sous Inkscape.",
