@@ -251,11 +251,43 @@ section h2 {
   object-fit: cover;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+/* ============ CARROUSEL (un projet à la fois) ============ */
+
+/* La carte affichée est plus étroite que la section, et centrée */
+.carousel .card { max-width: 820px; margin: 0 auto; }
+
+/* ".pret" est ajoutée par le JavaScript : on cache alors toutes les cartes...
+   (si le JavaScript est désactivé, tous les projets restent visibles) */
+.carousel.pret .card { display: none; }
+
+/* ...sauf celle qui porte la classe ".active" */
+.carousel.pret .card.active { display: flex; }
+
+/* Barre sous la carte : flèche gauche, compteur, flèche droite */
+.carousel-controls {
+  display: none;              /* cachée tant que le JavaScript n'est pas prêt */
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;               /* espace entre les éléments */
+  margin-top: 1.25rem;
 }
+.carousel.pret .carousel-controls { display: flex; }
+
+/* Les deux boutons ronds : changer width/height pour la taille */
+.carousel-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;         /* 50% = bouton rond */
+  border: none;
+  background: var(--accent);  /* couleur définie dans :root */
+  color: #fff;
+  font-size: 1.4rem;          /* taille de la flèche */
+  cursor: pointer;
+}
+.carousel-btn:hover { background: #163d31; }
+
+/* Texte "2 / 6" : min-width évite que les flèches bougent */
+.carousel-counter { min-width: 4.5rem; text-align: center; font-weight: 700; color: var(--muted); }
 
 .card {
   background: var(--surface);
@@ -269,7 +301,7 @@ section h2 {
 
 .card img {
   width: 100%;
-  height: 260px;
+  height: 420px;              /* hauteur de la carte géographique */
   object-fit: contain;
   padding: 0.5rem;
   cursor: zoom-in;
@@ -327,8 +359,51 @@ footer a { color: #86efac; text-decoration: none; margin: 0 0.5rem; }
 
 @media (max-width: 768px) {
   .about-card { grid-template-columns: 1fr; }
+  .card img { height: 260px; }  /* image plus petite sur téléphone */
 }
 """
+
+# ==============================================================================
+# 3. JAVASCRIPT DU CARROUSEL
+# Chaîne normale (pas une f-string) : les accolades { } s'écrivent une seule fois.
+# ==============================================================================
+
+JS = """
+// On répète le même code pour chaque carrousel (un par section)
+document.querySelectorAll(".carousel").forEach(function (carousel) {
+  const cartes = carousel.querySelectorAll(".card");          // les projets
+  const compteur = carousel.querySelector(".carousel-counter");
+  let position = 0;                                           // 0 = 1er projet
+
+  // Affiche le projet numéro n et cache les autres
+  function afficher(n) {
+    // Le modulo (%) fait boucler : après le dernier on revient au premier
+    position = (n + cartes.length) % cartes.length;
+    cartes.forEach(function (carte, i) {
+      carte.classList.toggle("active", i === position);       // active si i = position
+    });
+    compteur.textContent = (position + 1) + " / " + cartes.length;
+  }
+
+  // Clic sur les flèches : -1 = précédent, +1 = suivant
+  carousel.querySelector(".prev").addEventListener("click", function () { afficher(position - 1); });
+  carousel.querySelector(".next").addEventListener("click", function () { afficher(position + 1); });
+
+  // Flèches du clavier (après un clic ou la touche Tab dans le carrousel)
+  carousel.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") afficher(position - 1);
+    if (e.key === "ArrowRight") afficher(position + 1);
+  });
+
+  // S'il n'y a qu'un seul projet, pas besoin de flèches
+  if (cartes.length > 1) carousel.classList.add("pret");
+  afficher(0);                                                // démarre au 1er projet
+});
+"""
+
+# ==============================================================================
+# 4. CONSTRUCTION DE LA PAGE
+# ==============================================================================
 
 def build_html() -> str:
     esc = html.escape
@@ -338,6 +413,7 @@ def build_html() -> str:
     ]
 
     sections_html = []
+    # Une boucle par section, puis une boucle par projet (une "card" chacun)
     for sec in SECTIONS:
         cards = []
         for p in sec["projects"]:
@@ -366,8 +442,14 @@ def build_html() -> str:
           <span class="section-badge">{esc(label)}</span>
         </div>
         <p class="section-intro">{esc(sec['intro'])}</p>
-        <div class="grid">
+        <!-- Carrousel : les cartes, puis les boutons -->
+        <div class="carousel" tabindex="0">
           {"".join(cards)}
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn prev" aria-label="Projet précédent">&#8592;</button>
+            <span class="carousel-counter" aria-live="polite"></span>
+            <button type="button" class="carousel-btn next" aria-label="Projet suivant">&#8594;</button>
+          </div>
         </div>
       </div>
     </div>
@@ -436,11 +518,13 @@ def build_html() -> str:
       img.src = src;
       box.classList.add("open");
     }}
+    {JS}
   </script>
 </body>
 </html>
 """
 
+# Écrit les fichiers du site dans le dossier docs/
 def main():
     out_dir = Path("docs")
     img_dir = out_dir / "images"
