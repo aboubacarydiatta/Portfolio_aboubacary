@@ -21,9 +21,9 @@ PROFILE = {
         "Je suis Aboubacary Diatta, étudiant en Master 1 Observation de la Terre et Géomatique (OTG) à l'Université de Strasbourg, après une Licence de Géographie, Aménagement et Environnement à l'Université Jean Jaurès de Toulouse.",
         "Mon parcours m'a permis de développer des compétences en cartographie, télédétection, analyse spatiale, géostatistiques, ainsi qu'en synthétisation et problématisation de données géographiques. Je souhaite aujourd'hui mettre ces savoir-faire au service de projets territoriaux et environnementaux à fort impact."
     ],
-    "github_url": "https://github.com/aboubacarydiatta",
-    "linkedin_url": "https://www.linkedin.com/in/aboubacary-diatta-34819824b",
-    "email": "aboubacarydiattal@gmail.com",
+    "github_url": "https://github.com/votre-utilisateur",
+    "linkedin_url": "https://www.linkedin.com/in/votre-profil",
+    "email": "votre.email@exemple.com",
 }
 
 SECTIONS = [
@@ -176,13 +176,18 @@ nav {
 }
 
 nav a {
-  color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.15s ease;
 }
 
-nav a:hover { text-decoration: underline; }
+nav a:hover { background: rgba(255, 255, 255, 0.22); }
 
 .hero h1 { margin: 0 0 0.4rem; font-size: 2.2rem; }
 .hero .subtitle { margin: 0 0 0.6rem; opacity: 0.92; font-size: 1.05rem; }
@@ -195,7 +200,37 @@ section h2 {
   border-left: 4px solid var(--accent);
   padding-left: 0.75rem;
 }
-.section-intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 780px; }
+.section-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 5px solid var(--accent);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 95, 74, 0.2);
+}
+
+.section-intro { color: var(--muted); margin: 0 0 1.75rem; max-width: 780px; }
 
 .about-card {
   background: var(--surface);
@@ -234,10 +269,12 @@ section h2 {
 
 .card img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: 260px;
+  object-fit: contain;
+  padding: 0.5rem;
   cursor: zoom-in;
-  background: #edf1f5;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-body { padding: 1.25rem; flex: 1; }
@@ -318,13 +355,20 @@ def build_html() -> str:
           <div class="map-ref">map_name = {esc(p['map_name'])}</div>
         </div>
       </article>""")
+        count = len(sec["projects"])
+        label = f"{count} projet{'s' if count > 1 else ''}"
         sections_html.append(f"""
   <section id="{sec['id']}">
     <div class="container">
-      <h2>{esc(sec['title'])}</h2>
-      <p class="section-intro">{esc(sec['intro'])}</p>
-      <div class="grid">
-        {"".join(cards)}
+      <div class="section-box">
+        <div class="section-header">
+          <h2>{esc(sec['title'])}</h2>
+          <span class="section-badge">{esc(label)}</span>
+        </div>
+        <p class="section-intro">{esc(sec['intro'])}</p>
+        <div class="grid">
+          {"".join(cards)}
+        </div>
       </div>
     </div>
   </section>""")
@@ -352,13 +396,18 @@ def build_html() -> str:
   <main>
     <section id="apropos">
       <div class="container">
-        <h2>1. Qui suis-je ?</h2>
-        <div class="about-card">
-          <div>
-            {bio_html}
+        <div class="section-box">
+          <div class="section-header">
+            <h2>1. Qui suis-je ?</h2>
+            <span class="section-badge">Profil</span>
           </div>
-          <div>
-            <img src="images/{esc(PROFILE['map_name'])}.jpg" alt="Portrait / visuel {esc(PROFILE['name'])}" onclick="openLightbox(this.src)">
+          <div class="about-card">
+            <div>
+              {bio_html}
+            </div>
+            <div>
+              <img src="images/{esc(PROFILE['map_name'])}.jpg" alt="Portrait / visuel {esc(PROFILE['name'])}" onclick="openLightbox(this.src)">
+            </div>
           </div>
         </div>
       </div>
