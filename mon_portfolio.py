@@ -38,7 +38,7 @@ SECTIONS = [
                 "map_name": "spat_aveyron",
                 "categorie": "Climat",
                 "court": "Spatialisation des températures estivales",
-                "images": ["Clusters_map", "spat_aveyron"],
+                "images": ["spat_aveyron","Clusters_map"],
                 "tags": ["SAGA GIS", "QGIS", "Régression linéaire", "LISA", "TRACC-2023"],
                 "contexte": "À partir des projections TRACC-2023 (ALADIN-CLIMAT, +2,7 °C sur 2046-2065), ce projet modélise les températures estivales 2050 dans l'Aveyron et vérifie l'indépendance spatiale des résidus du modèle.",
                 "methodologie": "Croisement des données Météo-France/DRIAS, BD Admin Express 2025 et BD ALTI IGN (250 m) via une régression linéaire multiple (altitude, latitude) sous SAGA GIS et QGIS, suivie d'une analyse d'autocorrélation spatiale (indice de Moran et LISA).",
