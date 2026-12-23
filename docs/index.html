@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Aboubacary Diatta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <h1>Portfolio Géomatique</h1>
+      <div class="droite">
+        <span>Observation de la Terre &amp; Analyse Spatiale · Université de Strasbourg</span>
+        <button type="button" class="btn-profil" id="btn-profil">Qui suis-je ?</button>
+      </div>
+    </header>
+    <main>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/spat_aveyron.jpg" alt="Spatialisation des températures estivales"><img class="" src="images/Clusters_map.jpg" alt="Spatialisation des températures estivales"><button type="button" class="img-btn img-prev" aria-label="Image précédente">‹</button><button type="button" class="img-btn img-next" aria-label="Image suivante">›</button><span class="img-counter"></span></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Climat</div>
+          <h2>Spatialisation des températures moyennes estivales en 2050 par régression linéaire et analyse des résidus (Aveyron)</h2>
+          <p>À partir des projections TRACC-2023 (ALADIN-CLIMAT, +2,7 °C sur 2046-2065), ce projet modélise les températures estivales 2050 dans l&#x27;Aveyron et vérifie l&#x27;indépendance spatiale des résidus du modèle.</p>
+          <div class="tags"><span class="tag">SAGA GIS</span><span class="tag">QGIS</span><span class="tag">Régression linéaire</span><span class="tag">LISA</span><span class="tag">TRACC-2023</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Croisement des données Météo-France/DRIAS, BD Admin Express 2025 et BD ALTI IGN (250 m) via une régression linéaire multiple (altitude, latitude) sous SAGA GIS et QGIS, suivie d&#x27;une analyse d&#x27;autocorrélation spatiale (indice de Moran et LISA).</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Les températures varient de 17,00 °C à 23,34 °C selon le relief et la latitude (R² ajusté = 0,855 ; RMSEcv = 0,486 °C). L&#x27;analyse LISA révèle toutefois une structuration des erreurs : sous-estimation à l&#x27;ouest/sud (zones plus chaudes que prévu) et surestimation à l&#x27;est/nord (zones plus fraîches que prévu), avec une anomalie locale isolée.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">1 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/LAI_nino.jpg" alt="Typologie de résilience territoriale"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Télédétection</div>
+          <h2>Typologie de résilience de la forêt amazonienne face à El Niño 2015-2016</h2>
+          <p>Évaluation de la réponse et de la capacité de récupération de la forêt amazonienne à la suite de l&#x27;épisode climatique extrême El Niño de 2015-2016.</p>
+          <div class="tags"><span class="tag">QGIS</span><span class="tag">MODIS</span><span class="tag">LAI</span><span class="tag">Séries temporelles</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Analyse de séries temporelles d&#x27;indice foliaire (LAI, produit NASA LP DAAC MODIS MCD15A2H v061, 500 m, composite 8 jours, tuile h12v09, 2013-2018) sous QGIS (EPSG:4326) et classification de la superficie par type de résilience.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Cartographie et quantification en hectares de quatre états forestiers : forêt résistante à la sécheresse, forêt résiliente après le choc, forêt dégradée et forêt à effet legacy (impact différé).</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">2 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/valette_gliss.jpg" alt="Vulnérabilité des bâtiments"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Risques naturels · 2026</div>
+          <h2>Diagnostic territorial de la vulnérabilité des bâtiments face au risque de glissement de terrain (La Valette)</h2>
+          <p>Évaluation de l&#x27;exposition et de la vulnérabilité du bâti et des infrastructures routières face au risque de glissement de terrain à La Valette.</p>
+          <div class="tags"><span class="tag">SIG</span><span class="tag">Risques naturels</span><span class="tag">BD Topo</span><span class="tag">Vulnérabilité</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Croisement des données BD Topo 2004 et orthophotographies 2008 (IGN) sous SIG, délimitation de la zone à risque (avec tampon de 100 m) et calcul d&#x27;un indice synthétique pondéré de vulnérabilité des bâtiments (score de 1 à 5 : enjeu humain 50 %, usage 30 %, hauteur 20 %).</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Hiérarchisation cartographique du bâti (de vulnérabilité très faible à très forte) et identification des axes de communication (routes départementales et locales) traversant directement la zone exposée.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">3 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/classif_spervis.jpg" alt="Classification Sentinel-2A"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Occupation du sol</div>
+          <h2>Occupation du sol par classification supervisée d&#x27;imagerie Sentinel-2A (piémont vosgien et plaine d&#x27;Alsace)</h2>
+          <p>Cartographie de l&#x27;occupation du sol à l&#x27;interface entre le piémont vosgien et la plaine d&#x27;Alsace pour distinguer les différents types de milieux naturels, agricoles et artificialisés.</p>
+          <div class="tags"><span class="tag">Sentinel-2A</span><span class="tag">Télédétection</span><span class="tag">Classification supervisée</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Traitement d&#x27;une image satellite Sentinel-2A (niveau L2A) du 29 juillet 2017 (Copernicus Open Access Hub / ESA) et application d&#x27;une classification supervisée.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Carte thématique identifiant 6 classes principales : sols nus, forêt, vignes, cultures arables, zones artificielles et eau.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">4 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/ht_savoie_pop.jpg" alt="Densité de population en Haute-Savoie en 1860"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Démographie</div>
+          <h2>Densité de population en Haute-Savoie en 1860</h2>
+          <p>Représentation spatiale historique de la répartition démographique en Haute-Savoie en 1860 sur une grille régulière.</p>
+          <div class="tags"><span class="tag">INSEE</span><span class="tag">Carroyage</span><span class="tag">Démographie historique</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Croisement et agrégation des données historiques de population (INSEE, 1860) sur un carroyage géographique (Grilles INSEE, 2026) et discrétisation en 5 classes de densité (de 11–50 à 400–8 497 hab./km²).</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Visualisation nette des contrastes de peuplement historiques entre les fonds de vallées/pôles urbains densément peuplés et les secteurs d&#x27;altitude faiblement occupés.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">5 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/temper_bretagne.jpg" alt="Températures en Bretagne 2100"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Climat</div>
+          <h2>Interpolation des températures moyennes projetées en Bretagne à l&#x27;horizon 2100</h2>
+          <p>Étude du « réduit breton » visant à évaluer si la Bretagne restera un îlot de fraîcheur face au changement climatique (scénario RCP8.5, modèle ALADIN-CLIMAT / DRIAS-2020).</p>
+          <div class="tags"><span class="tag">QGIS</span><span class="tag">SAGA GIS</span><span class="tag">IDW</span><span class="tag">RCP8.5</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Filtrage des données climatiques sous QGIS puis spatialisation continue sous SAGA GIS par pondération inverse à la distance (IDW, puissance 1) sur une grille de 1 000 m.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>La carte révèle un fort gradient ouest-est : le littoral occidental reste relativement préservé (≤ 23 °C), tandis que le sud-est subit une surchauffe estivale dépassant les 30 °C.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">6 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/evo_arti.jpg" alt="Forêt des Landes"><img class="" src="images/ineg_access.jpg" alt="Forêt des Landes"><button type="button" class="img-btn img-prev" aria-label="Image précédente">‹</button><button type="button" class="img-btn img-next" aria-label="Image suivante">›</button><span class="img-counter"></span></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Aménagement</div>
+          <h2>Contraintes d&#x27;aménagement liées à la forêt des Landes (SIG - Semestre 5)</h2>
+          <p>Analyse de l&#x27;influence du massif forestier sur l&#x27;organisation du territoire, la densité de population et l&#x27;accès aux services de proximité.</p>
+          <div class="tags"><span class="tag">SIG</span><span class="tag">BD CARTO</span><span class="tag">INSEE</span><span class="tag">Aménagement</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Croisement des données BD CARTO (IGN, 2025) et INSEE sous SIG : occupation du sol, zones tampons d&#x27;artificialisation (7 km autour des pôles urbains, 3 km autour des axes routiers) et part de la population à plus de 20 min des soins.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Mise en évidence d&#x27;une fracture territoriale marquée entre les zones urbanisées/axes de communication et les communes forestières éloignées des services de santé.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">7 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/occup_matam_avant_apres_crues.jpg" alt="Inondations à Matam"><img class="" src="images/avant_apres_crues.jpg" alt="Inondations à Matam"><img class="" src="images/bakel_avant_inond.jpg" alt="Inondations à Matam"><img class="" src="images/bakel_apres_inond.jpg" alt="Inondations à Matam"><button type="button" class="img-btn img-prev" aria-label="Image précédente">‹</button><button type="button" class="img-btn img-next" aria-label="Image suivante">›</button><span class="img-counter"></span></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Risques naturels</div>
+          <h2>Les inondations en Afrique de l&#x27;Ouest : région de Matam</h2>
+          <p>Analyse des inondations d&#x27;octobre 2024 liées aux crues du fleuve Sénégal (entre Waoundé et Moudérie) pour quantifier l&#x27;extension des eaux et la vulnérabilité du territoire.</p>
+          <div class="tags"><span class="tag">Sentinel-2A</span><span class="tag">NDWI</span><span class="tag">Classification</span><span class="tag">Risque inondation</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Traitement d&#x27;images Sentinel-2A avant (01/09/2024) et après (22/10/2024) la crue, calcul de l&#x27;indice d&#x27;eau NDWI, création de masques d&#x27;eau et classification supervisée.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Estimation d&#x27;une surface inondée de 128,56 km² et production de cartes comparatives croisant l&#x27;aléa (la crue) avec les enjeux exposés (bâti, cultures, végétation).</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">8 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/colomiers_urb_avant.jpg" alt="Extension urbaine de Colomiers"><img class="" src="images/colomiers_urb_apres.jpg" alt="Extension urbaine de Colomiers"><button type="button" class="img-btn img-prev" aria-label="Image précédente">‹</button><button type="button" class="img-btn img-next" aria-label="Image suivante">›</button><span class="img-counter"></span></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Urbanisation</div>
+          <h2>Extension urbaine sous influence métropolitaine : Colomiers (Photo-interprétation)</h2>
+          <p>Étude diachronique (1960-2013) de l&#x27;étalement urbain de Colomiers lié à la métropolisation toulousaine.</p>
+          <div class="tags"><span class="tag">Photo-interprétation</span><span class="tag">QGIS</span><span class="tag">GIMP</span><span class="tag">Inkscape</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Prétraitement de photos aériennes IGN sous GIMP, géoréférencement sous QGIS (Lambert 93) et création de croquis de synthèse sous Inkscape.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Deux croquis comparatifs illustrant le passage d&#x27;une urbanisation planifiée au début des années 1960 à une vaste extension urbaine structurée par les transports et l&#x27;industrie aéronautique en 2013.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">9 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article>
+    <article class="slide">
+      <div class="galerie"><img class="visible" src="images/sn_pop.jpg" alt="Population du Sénégal"></div>
+      <div class="info">
+        <div class="info-scroll">
+          <div class="categorie">Analyse spatiale</div>
+          <h2>Autocorrélation spatiale des populations par départements au Sénégal</h2>
+          <p>Analyse de la répartition démographique afin d&#x27;identifier les zones d&#x27;homogénéité (clusters) et les ruptures spatiales entre départements.</p>
+          <div class="tags"><span class="tag">GeoDa</span><span class="tag">ANSD 2023</span><span class="tag">Moran</span><span class="tag">EPSG:31028</span></div>
+          <!-- Deux rectangles toujours visibles : méthode et résultats -->
+          <div class="bloc">
+            <h3>Méthode</h3>
+            <p>Traitement des données du recensement 2023 (ANSD) sous GeoDa (projection EPSG:31028), matrice de contiguïté Queen d&#x27;ordre 3 et seuil de significativité p = 0,05.</p>
+          </div>
+          <div class="bloc">
+            <h3>Résultats</h3>
+            <p>Forte polarisation du peuplement : les départements densément peuplés se regroupent sur la façade occidentale (autocorrélation positive), face à un vaste ensemble moins peuplé au centre et à l&#x27;est ponctué de quelques discontinuités locales.</p>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="numero">10 / 10</span>
+          <button type="button" class="prev">← Précédent</button>
+          <button type="button" class="next">Suivant →</button>
+        </div>
+      </div>
+    </article></main>
+    <nav class="onglets"><button type="button" class="onglet">Spatialisation des températures estivales</button><button type="button" class="onglet">Typologie de résilience territoriale</button><button type="button" class="onglet">Vulnérabilité des bâtiments</button><button type="button" class="onglet">Classification Sentinel-2A</button><button type="button" class="onglet">Densité de population en Haute-Savoie en 1860</button><button type="button" class="onglet">Températures en Bretagne 2100</button><button type="button" class="onglet">Forêt des Landes</button><button type="button" class="onglet">Inondations à Matam</button><button type="button" class="onglet">Extension urbaine de Colomiers</button><button type="button" class="onglet">Population du Sénégal</button></nav>
+  </div>
+
+  <!-- Fenêtre "Qui suis-je ?" (cachée tant qu'on ne clique pas sur le bouton) -->
+  <div class="profil" id="profil">
+    <div class="profil-boite">
+      <h2>Aboubacary Diatta</h2>
+      <p>Je suis Aboubacary Diatta, étudiant en Master 1 Observation de la Terre et Géomatique (OTG) à l&#x27;Université de Strasbourg, après une Licence de Géographie, Aménagement et Environnement à l&#x27;Université Jean Jaurès de Toulouse.</p><p>Mon parcours m&#x27;a permis de développer des compétences en cartographie, télédétection, analyse spatiale, géostatistiques, ainsi qu&#x27;en synthétisation et problématisation de données géographiques. Je souhaite aujourd&#x27;hui mettre ces savoir-faire au service de projets territoriaux et environnementaux à fort impact.</p>
+      <p>
+        <a href="https://github.com/aboubacarydiatta" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aboubacary-diatta-34819824b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:aboubacarydiatta@gmail.com">Contact</a>
+      </p>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox"><img src="" alt="Agrandissement"></div>
+  <script>
+const projets = document.querySelectorAll(".slide");
+const onglets = document.querySelectorAll(".onglet");
+let actuel = 0;                               // 0 = premier projet
+
+// Affiche le projet n (le % fait revenir au début après le dernier)
+function afficher(n) {
+  actuel = (n + projets.length) % projets.length;
+  projets.forEach((p, i) => p.classList.toggle("active", i === actuel));
+  onglets.forEach((o, i) => o.classList.toggle("active", i === actuel));
+  // Fait défiler la rangée d'onglets pour que l'onglet actif soit visible
+  onglets[actuel].scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+onglets.forEach((o, i) => o.addEventListener("click", () => afficher(i)));
+
+projets.forEach(projet => {
+  projet.querySelector(".prev").addEventListener("click", () => afficher(actuel - 1));
+  projet.querySelector(".next").addEventListener("click", () => afficher(actuel + 1));
+
+  // Galerie : même principe, pour les images de ce projet
+  const images = projet.querySelectorAll(".galerie img");
+  if (images.length < 2) return;              // une seule image : pas de flèches
+  let n = 0;
+  function montrer(k) {
+    n = (k + images.length) % images.length;
+    images.forEach((img, i) => img.classList.toggle("visible", i === n));
+    projet.querySelector(".img-counter").textContent = "Image " + (n + 1) + " / " + images.length;
+  }
+  projet.querySelector(".img-prev").addEventListener("click", () => montrer(n - 1));
+  projet.querySelector(".img-next").addEventListener("click", () => montrer(n + 1));
+  montrer(0);
+});
+
+// Flèches du clavier : changent de projet
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") afficher(actuel - 1);
+  if (e.key === "ArrowRight") afficher(actuel + 1);
+  if (e.key === "Escape") document.querySelectorAll(".open").forEach(x => x.classList.remove("open"));
+});
+
+document.body.classList.add("pret");          // active l'affichage un par un
+afficher(0);
+
+// Agrandissement d'une image au clic
+const zoom = document.getElementById("lightbox");
+document.querySelectorAll(".galerie img").forEach(img => img.addEventListener("click", () => {
+  zoom.querySelector("img").src = img.src;
+  zoom.classList.add("open");
+}));
+zoom.addEventListener("click", () => zoom.classList.remove("open"));
+
+// Fenêtre "Qui suis-je ?" : s'ouvre avec le bouton, se ferme en cliquant à côté
+const profil = document.getElementById("profil");
+document.getElementById("btn-profil").addEventListener("click", () => profil.classList.add("open"));
+profil.addEventListener("click", e => { if (e.target === profil) profil.classList.remove("open"); });
+</script>
+</body>
+</html>
