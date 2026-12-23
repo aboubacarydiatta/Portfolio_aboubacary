@@ -14,9 +14,22 @@ body { margin:0; background:var(--bg); color:var(--text); line-height:1.5;
 /* En-tête : titre à gauche, formation + bouton "Qui suis-je ?" à droite */
 .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; margin-bottom:.75rem; }
 .top h1 { margin:0; font-size:1.5rem; }
-.top .droite { display:flex; align-items:center; gap:1rem; color:var(--muted); }
-.btn-profil { font:inherit; font-weight:600; color:var(--accent); background:var(--soft);
-              border:1px solid var(--accent); border-radius:999px; padding:.35rem 1rem; cursor:pointer; }
+.top .gauche { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.25rem; }
+.top .droite { color:var(--muted); }
+
+/* Bouton "Qui suis-je ?" : plein, en couleur, juste à côté du titre,
+   avec un halo qui pulse pour attirer l'oeil (animation: pulse) */
+.btn-profil { font:inherit; font-weight:700; font-size:1rem; color:#fff; background:var(--accent);
+              border:0; border-radius:999px; padding:.55rem 1.3rem; cursor:pointer;
+              animation:pulse 2.2s infinite; }
+.btn-profil:hover { background:var(--accent-dark); animation:none; }
+@keyframes pulse {
+  0%   { box-shadow:0 0 0 0 rgba(29,78,216,.55); }
+  70%  { box-shadow:0 0 0 12px rgba(29,78,216,0); }
+  100% { box-shadow:0 0 0 0 rgba(29,78,216,0); }
+}
+/* Respecte les personnes qui désactivent les animations sur leur appareil */
+@media (prefers-reduced-motion: reduce) { .btn-profil { animation:none; } }
 
 main { flex:1; min-height:0; display:flex; }   /* prend toute la place restante */
 
