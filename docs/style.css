@@ -1,0 +1,70 @@
+/* Couleurs : modifiez-les ici, elles servent partout */
+:root { --bg:#f6f7f9; --surface:#fff; --panel:#eef1f6; --text:#1c2430;
+        --muted:#556275; --accent:#1d4ed8; --soft:#eef2ff; --border:#e2e6ed; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+       font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.page { max-width:1540px; margin:0 auto; padding:1rem 2.25rem 2rem; }
+
+/* En-tête : titre à gauche, formation à droite */
+.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:1.25rem; }
+.top h1 { margin:0; font-size:1.9rem; }
+.top span { color:var(--muted); font-size:1.25rem; }
+
+/* Grande carte : image (58 %) à gauche, texte (42 %) à droite */
+.slide { display:grid; grid-template-columns:58% 42%; background:var(--surface);
+         border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:1rem; }
+.pret .slide { display:none; }            /* un seul projet visible... */
+.pret .slide.active { display:grid; }     /* ...celui qui est actif */
+
+.galerie { position:relative; background:var(--panel); min-height:700px; }
+.galerie img { position:absolute; inset:1.5rem; width:calc(100% - 3rem); height:calc(100% - 4.5rem);
+               object-fit:contain; cursor:zoom-in; }
+.galerie img:not(.visible) { display:none; }   /* seule l'image choisie est affichée */
+
+/* Flèches et compteur des images */
+.img-btn { position:absolute; top:50%; width:40px; height:40px; border:0; border-radius:50%;
+           background:rgba(10,15,22,.6); color:#fff; font-size:1.3rem; cursor:pointer; }
+.img-prev { left:.75rem; }
+.img-next { right:.75rem; }
+.img-counter { position:absolute; bottom:.5rem; left:50%; transform:translateX(-50%); color:var(--muted); }
+
+.info { display:flex; flex-direction:column; padding:2.25rem; }
+.categorie { color:var(--accent); font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.info h2 { margin:.4rem 0 1rem; font-size:1.7rem; line-height:1.3; }
+.info p { color:var(--muted); margin:0 0 1rem; font-size:1.1rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.25rem; }
+.tag { background:var(--soft); color:var(--accent); font-weight:600; padding:.3rem .85rem; border-radius:999px; }
+
+/* Bouton "Code / Méthode" : un clic déplie le texte */
+summary { display:inline-block; list-style:none; cursor:pointer; padding:.7rem 1.2rem;
+          border:1px solid var(--border); border-radius:8px; }
+details p { margin-top:1rem; font-size:1rem; }
+
+/* Bas de la carte : compteur et boutons (margin-top:auto les pousse en bas) */
+.nav { margin-top:auto; padding-top:1.25rem; border-top:1px solid var(--border);
+       display:flex; align-items:center; gap:1rem; color:var(--muted); }
+.nav .numero { margin-right:auto; }
+.nav button, .onglet { font:inherit; background:var(--surface); border:1px solid var(--border);
+                       border-radius:8px; padding:.6rem 1.2rem; cursor:pointer; }
+
+/* Onglets sous la carte */
+.onglets { display:flex; flex-wrap:wrap; gap:.75rem; }
+.onglet { color:var(--muted); }
+.onglet.active { color:var(--accent); border-color:var(--accent); font-weight:700; }
+
+.apropos { margin-top:2rem; }
+.apropos a { color:var(--accent); margin-right:1rem; }
+
+.lightbox { display:none; position:fixed; inset:0; background:rgba(10,15,22,.9);
+            justify-content:center; align-items:center; z-index:9; }
+.lightbox.open { display:flex; }
+.lightbox img { max-width:95vw; max-height:92vh; }
+
+/* Téléphone / petit écran : image au-dessus du texte */
+@media (max-width:900px) {
+  .page { padding:1rem; }
+  .slide, .pret .slide.active { grid-template-columns:1fr; }
+  .galerie { min-height:420px; }
+  .info { padding:1.25rem; }
+}
